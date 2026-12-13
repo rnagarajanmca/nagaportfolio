@@ -86,17 +86,12 @@ export default function RootLayout({
       <body
         className={`${cormorant.variable} ${lato.variable} ${sourceCode.variable} bg-background font-body text-foreground antialiased`}
       >
-        <a href="#main-content" className="sr-only focus:not-sr-only">
-          Skip to main content
-        </a>
         <PlausibleAnalytics />
         <Analytics />
         <SpeedInsights />
         <ErrorBoundary>
           <ThemeProvider>
-            <main id="main-content">
-              {children}
-            </main>
+            {children}
           </ThemeProvider>
         </ErrorBoundary>
       </body>

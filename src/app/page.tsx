@@ -301,7 +301,9 @@ export default function Home() {
                       {contact.email}
                     </a>
                   </li>
-                  {hero.social.map((item) => {
+                  {hero.social
+                    .filter((item) => item.platform !== "Email")
+                    .map((item) => {
                     const Icon = socialIconMap[item.platform] || DefaultLinkIcon;
                     return (
                       <li key={item.platform}>

@@ -5,16 +5,16 @@ export const siteContent: SiteContent = {
     { label: "Home", href: "#home" },
     { label: "About", href: "#about" },
     { label: "Experience", href: "#experience" },
-    { label: "Education", href: "#education" },
     { label: "Skills", href: "#skills" },
     { label: "Projects", href: "#projects" },
+    { label: "Education", href: "#education" },
     { label: "Contact", href: "#contact" },
   ],
   hero: {
     name: "Nagarajan Ravikumar",
     title: "Software Engineering Manager · Mobile",
     summary:
-      "Software Engineering Manager, Mobile at 7-Eleven. I lead 3 teams and 15+ engineers shipping the 7-Eleven, Speedway, and 7Now apps, and led the codebase consolidation that cut development cost by 50%.",
+      "Software Engineering Manager, Mobile at 7-Eleven. I lead 3+ teams and 20+ engineers shipping the 7-Eleven, Speedway, and 7Now apps, and led the codebase consolidation that cut development cost by 50%.",
     typingPhrases: [
       "Driving mobile strategy",
       "Architecting scalable platforms",
@@ -32,9 +32,9 @@ export const siteContent: SiteContent = {
         description: "Driving mobile & digital outcomes",
       },
       {
-        label: "Teams enabled",
-        value: "15",
-        description: "Cross-functional squads aligned",
+        label: "Teams led",
+        value: "3+",
+        description: "20+ engineers across squads",
       },
       {
         label: "Apps delivered",
@@ -54,7 +54,7 @@ export const siteContent: SiteContent = {
   about: {
     heading: "Engineering leader for multi-team mobile platforms",
     body: [
-      "Engineering manager with 12+ years building and leading mobile platforms end-to-end, growing from Android engineer to leading 3 teams of 15+ engineers.",
+      "Engineering manager with 12+ years building and leading mobile platforms end-to-end, growing from Android engineer to leading 3+ teams of 20+ engineers.",
       "I blend deep technical expertise with strategic focus to align mobile initiatives with business goals, keeping quality, security, and innovation at the forefront.",
     ],
   },
@@ -66,9 +66,9 @@ export const siteContent: SiteContent = {
       startDate: "Mar 2024",
       endDate: "Present",
       description: [
-        "Lead three specialized core teams totaling 15+ engineers who build and release the 7-Eleven, Speedway, and 7Now mobile applications, while partnering with 8+ product pods to deliver features and services across the platform.",
+        "Lead 3+ specialized core teams totaling 20+ engineers who build and release the 7-Eleven, Speedway, and 7Now mobile applications, while partnering with 8+ product pods to deliver features and services across the platform.",
         "Orchestrated the consolidation of 7-Eleven and Speedway codebases into a unified platform, reducing development costs by 50% and without impacting delivery timelines.",
-        "Driving release management for 7-Eleven and Speedway mobile apps, ensuring stability improvements and compliance with the latest SDK standards across both platforms.",
+        "Drive release management for 7-Eleven and Speedway mobile apps, ensuring stability improvements and compliance with the latest SDK standards across both platforms.",
         "Led technical modernization efforts including the migration to Compose for Android and SwiftUI for iOS, while directing comprehensive library audits and upgrades to support the latest OS versions.",
         "Led code quality initiatives by driving SonarQube integration and establishing quality standards for shared frameworks and reusable UI components used across all three applications.",
         "Partnered with Security teams to enhance the organization's security posture by implementing security best practices and measures throughout the mobile application ecosystem.",
@@ -101,7 +101,7 @@ export const siteContent: SiteContent = {
       endDate: "Mar 2021",
       description: [
         "Co-created Wayfair's Nexus warehouse management platform, replacing legacy RF hardware with touchscreen Android devices.",
-        "Implemented reusable modules that powered 45+ warehouse workflows and millions of weekly scans.",
+        "Implemented reusable modules that powered 55+ warehouse workflows and millions of weekly scans.",
         "Partnered with operations to pilot and iterate on mobile workflows across 18 fulfillment centers.",
         "Established the platform as a separately deployable component, improving release cadence and scalability.",
       ],
@@ -168,7 +168,7 @@ export const siteContent: SiteContent = {
       highlights: [],
     },
     {
-      credential: "Bachelor of Computer Application",
+      credential: "Bachelor of Science in Computer Science",
       school: "Thiruthangal Nadar College",
       location: "Chennai, India",
       startDate: "2006",
@@ -262,6 +262,6 @@ export const siteContent: SiteContent = {
     headline: "Let's build something together",
     description:
       "Interested in discussing mobile strategy, platform engineering, or building high-performing teams? Let's talk.",
-    email: "hello@nagarajan.dev",
+    email: "naga@nagarajanr.com",
   },
 };
