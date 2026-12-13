@@ -1,6 +1,6 @@
 'use client';
 
-import { createContext, useContext, useEffect, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useSyncExternalStore } from 'react';
 
 type Theme = 'light' | 'dark';
 
@@ -60,6 +60,43 @@ const themeTokens: Record<Theme, Record<string, string>> = {
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
+/* Theme lives in localStorage as the external store. useSyncExternalStore
+   hydrates with the server snapshot ('dark', matching the SSR HTML) and
+   re-renders to the stored value after mount — no mismatch, no
+   setState-in-effect. */
+const themeListeners = new Set<() => void>();
+
+function subscribe(callback: () => void) {
+  themeListeners.add(callback);
+  window.addEventListener('storage', callback);
+  return () => {
+    themeListeners.delete(callback);
+    window.removeEventListener('storage', callback);
+  };
+}
+
+function getServerTheme(): Theme {
+  return 'dark';
+}
+
+function getStoredTheme(): Theme {
+  try {
+    const stored = localStorage.getItem(THEME_STORAGE_KEY);
+    return stored === 'light' ? 'light' : 'dark';
+  } catch {
+    return 'dark';
+  }
+}
+
+function writeTheme(theme: Theme) {
+  try {
+    localStorage.setItem(THEME_STORAGE_KEY, theme);
+  } catch {
+    // Storage unavailable (private mode, blocked site data) — theme still applies for this visit.
+  }
+  themeListeners.forEach((notify) => notify());
+}
+
 /* Runs before first paint (injected in layout.tsx <head>) so the stored
    theme is applied without a flash and without render-time localStorage
    reads, which would break hydration. Keep in sync with themeTokens. */
@@ -78,40 +115,15 @@ function applyTheme(theme: Theme) {
 }
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  // Deterministic first render on server and client; the stored theme is
-  // synced after mount to avoid a hydration mismatch.
-  const [theme, setTheme] = useState<Theme>('dark');
-  const [mounted, setMounted] = useState(false);
+  const theme = useSyncExternalStore(subscribe, getStoredTheme, getServerTheme);
 
   useEffect(() => {
-    let stored: string | null = null;
-    try {
-      stored = localStorage.getItem(THEME_STORAGE_KEY);
-    } catch {
-      stored = null;
-    }
-    if (stored === 'light' || stored === 'dark') {
-      setTheme(stored);
-    }
-    setMounted(true);
-  }, []);
-
-  useEffect(() => {
-    if (!mounted) {
-      return;
-    }
-
     applyTheme(theme);
-    try {
-      localStorage.setItem(THEME_STORAGE_KEY, theme);
-    } catch {
-      // Storage unavailable (private mode, blocked site data) — theme still applies for this visit.
-    }
-  }, [theme, mounted]);
+  }, [theme]);
 
-  const toggleTheme = () => {
-    setTheme((current) => (current === 'light' ? 'dark' : 'light'));
-  };
+  const toggleTheme = useCallback(() => {
+    writeTheme(getStoredTheme() === 'light' ? 'dark' : 'light');
+  }, []);
 
   const value: ThemeContextType = {
     theme,

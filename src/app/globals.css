@@ -101,49 +101,64 @@ body {
   }
 }
 
+/* Ski run: slow carve down to the hero CTAs, a fast sprint through the
+   button row (~x 410–870 of 1280), then a long eased glide off to the
+   right. Per-keyframe timing functions shape the slow/fast/slow envelope. */
 @keyframes ski-slide {
   0% {
     transform: translate3d(-80px, 286px, 0) rotate(8deg);
     opacity: 0;
+    animation-timing-function: ease-in;
   }
-  8% {
-    transform: translate3d(40px, 298px, 0) rotate(7deg);
+  6% {
     opacity: 1;
   }
-  20% {
-    transform: translate3d(145px, 308px, 0) rotate(6deg);
-    opacity: 1;
+  10% {
+    transform: translate3d(20px, 296px, 0) rotate(7deg);
+    animation-timing-function: linear;
   }
-  32% {
-    transform: translate3d(275px, 319px, 0) rotate(5deg);
-    opacity: 1;
+  22% {
+    transform: translate3d(140px, 306px, 0) rotate(6deg);
+    animation-timing-function: linear;
+  }
+  34% {
+    transform: translate3d(290px, 318px, 0) rotate(4deg);
+    animation-timing-function: ease-in;
   }
   42% {
-    transform: translate3d(440px, 330px, 0) rotate(3deg);
-    opacity: 1;
+    transform: translate3d(410px, 330px, 0) rotate(2deg);
+    animation-timing-function: linear;
+  }
+  46% {
+    transform: translate3d(510px, 337px, 0) rotate(0deg);
+    animation-timing-function: linear;
   }
   50% {
-    transform: translate3d(640px, 339px, 0) rotate(0deg);
-    opacity: 1;
+    transform: translate3d(620px, 342px, 0) rotate(-1deg);
+    animation-timing-function: linear;
+  }
+  54% {
+    transform: translate3d(740px, 344px, 0) rotate(-2deg);
+    animation-timing-function: linear;
   }
   58% {
-    transform: translate3d(840px, 344px, 0) rotate(-2deg);
-    opacity: 1;
+    transform: translate3d(870px, 340px, 0) rotate(-3deg);
+    animation-timing-function: ease-out;
   }
   68% {
-    transform: translate3d(1005px, 338px, 0) rotate(-4deg);
-    opacity: 1;
+    transform: translate3d(1000px, 334px, 0) rotate(-4deg);
+    animation-timing-function: linear;
   }
   80% {
-    transform: translate3d(1135px, 330px, 0) rotate(-5deg);
-    opacity: 1;
+    transform: translate3d(1130px, 326px, 0) rotate(-5deg);
+    animation-timing-function: linear;
   }
   92% {
-    transform: translate3d(1245px, 322px, 0) rotate(-5deg);
-    opacity: 1;
+    transform: translate3d(1270px, 318px, 0) rotate(-6deg);
+    animation-timing-function: linear;
   }
   100% {
-    transform: translate3d(1340px, 316px, 0) rotate(-6deg);
+    transform: translate3d(1360px, 312px, 0) rotate(-6deg);
     opacity: 0;
   }
 }
@@ -181,13 +196,10 @@ body {
   transform: translate3d(-80px, 286px, 0);
 }
 
-/* Percent-based ski path so the character crosses any viewport width */
-@media (min-width: 768px) {
-  .skier-glide.skier-active {
-    animation: ski-slide 13s linear infinite;
-    animation-delay: 0.4s;
-    animation-fill-mode: backwards;
-  }
+.skier-glide.skier-active {
+  animation: ski-slide 17s linear infinite;
+  animation-delay: 0.4s;
+  animation-fill-mode: backwards;
 }
 
 .snowman-arm {
