@@ -118,7 +118,7 @@ export function ContactForm() {
             autoComplete="name"
             value={fields.name}
             onChange={handleChange("name")}
-            className={`rounded-2xl border border-border bg-surface px-4 py-3 text-base text-foreground shadow-[var(--shadow-soft)] transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${
+            className={`rounded-md border border-border bg-surface px-4 py-3 text-base text-foreground transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${
               errors.name ? "border-destructive" : ""
             }`}
             aria-invalid={errors.name ? "true" : "false"}
@@ -140,7 +140,7 @@ export function ContactForm() {
             autoComplete="email"
             value={fields.email}
             onChange={handleChange("email")}
-            className={`rounded-2xl border border-border bg-surface px-4 py-3 text-base text-foreground shadow-[var(--shadow-soft)] transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${
+            className={`rounded-md border border-border bg-surface px-4 py-3 text-base text-foreground transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${
               errors.email ? "border-destructive" : ""
             }`}
             aria-invalid={errors.email ? "true" : "false"}
@@ -162,7 +162,7 @@ export function ContactForm() {
           value={fields.message}
           onChange={handleChange("message")}
           rows={5}
-          className={`rounded-2xl border border-border bg-surface px-4 py-3 text-base text-foreground shadow-[var(--shadow-soft)] transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${
+          className={`rounded-md border border-border bg-surface px-4 py-3 text-base text-foreground transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${
             errors.message ? "border-destructive" : ""
           }`}
           aria-invalid={errors.message ? "true" : "false"}
@@ -194,7 +194,7 @@ export function ContactForm() {
 
       <button
         type="submit"
-        className="inline-flex items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-medium text-accent-foreground shadow-[var(--shadow-soft)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring focus-visible:ring-2 focus-visible:ring-ring active:scale-95 disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:scale-100 disabled:hover:translate-y-0"
+        className="inline-flex items-center justify-center gap-2 rounded-md border border-accent bg-accent px-6 py-3 text-sm font-bold text-accent-foreground transition-colors duration-200 hover:bg-accent-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring focus-visible:ring-2 focus-visible:ring-ring active:scale-95 disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:scale-100 disabled:hover:translate-y-0"
         disabled={isSubmitting}
       >
         {isSubmitting ? (

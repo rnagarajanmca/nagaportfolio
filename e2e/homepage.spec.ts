@@ -37,7 +37,7 @@ test.describe('Homepage Navigation', () => {
     await page.waitForLoadState('networkidle');
 
     // Check for hero content
-    const heroText = page.locator('#home').getByText(/Software Engineering Manager/i);
+    const heroText = page.locator('#home').getByText(/Software Engineering Manager/i).first();
     await expect(heroText).toBeVisible({ timeout: 10000 });
 
     const viewExperienceButton = page.locator('#home').getByRole('link', { name: /view experience/i });
@@ -50,11 +50,8 @@ test.describe('Homepage Navigation', () => {
     await page.goto('/');
     await page.waitForLoadState('networkidle');
 
-    const header = page.locator('header');
+    const header = page.locator('header').first();
     await expect(header).toBeVisible();
-
-    // Get initial position
-    const initialBox = await header.boundingBox();
 
     // Scroll down
     await page.evaluate(() => window.scrollBy(0, 500));
@@ -63,7 +60,7 @@ test.describe('Homepage Navigation', () => {
     await page.waitForTimeout(300);
 
     // Header should still be visible and sticky
-    const headerAfterScroll = page.locator('header');
+    const headerAfterScroll = page.locator('header').first();
     await expect(headerAfterScroll).toBeVisible({ timeout: 5000 });
   });
 
@@ -75,8 +72,8 @@ test.describe('Homepage Navigation', () => {
     const htmlElement = page.locator('html');
     const initialTheme = await htmlElement.getAttribute('data-theme');
 
-    // Find and click theme toggle button - look for button with Switch text
-    const themeButton = page.locator('button').filter({ hasText: /switch|toggle|theme/i }).first();
+    // Find and click theme toggle button (labelled "Switch to ... mode")
+    const themeButton = page.locator('button[aria-label*="Switch" i]').first();
     await themeButton.waitFor({ state: 'visible', timeout: 10000 });
     await themeButton.click({ force: true, timeout: 10000 });
 

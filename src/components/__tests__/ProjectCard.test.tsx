@@ -30,8 +30,7 @@ describe('ProjectCard', () => {
   it('renders project technologies', () => {
     render(<ProjectCard project={mockProject} />);
 
-    expect(screen.getByText('React')).toBeInTheDocument();
-    expect(screen.getByText('TypeScript')).toBeInTheDocument();
+    expect(screen.getByText('React · TypeScript')).toBeInTheDocument();
   });
 
   it('renders project links', () => {
@@ -75,7 +74,7 @@ describe('ProjectCard', () => {
     const { container } = render(<ProjectCard project={mockProject} />);
 
     const article = container.querySelector('article');
-    expect(article).toHaveClass('rounded-3xl');
+    expect(article).toHaveClass('rounded-xl');
   });
 
   it('has border styling', () => {

@@ -13,42 +13,57 @@ const THEME_STORAGE_KEY = 'portfolio-theme';
 
 const themeTokens: Record<Theme, Record<string, string>> = {
   light: {
-    '--color-background': '#eef2f7',
-    '--color-foreground': '#0d1726',
-    '--color-muted': '#3f4d63',
-    '--color-muted-foreground': '#1f2a3d',
-    '--color-accent': '#174a76',
-    '--color-accent-foreground': '#f6f9fc',
-    '--color-surface': '#ffffff',
-    '--color-surface-strong': '#d7dfeb',
-    '--color-border': '#c0c9d8',
-    '--color-ring': '#174a76',
-    '--shadow-soft': '0 20px 60px -22px rgba(13, 23, 38, 0.25)',
+    '--color-background': '#f7faf9',
+    '--color-foreground': '#181c1c',
+    '--color-muted': '#3f4947',
+    '--color-muted-foreground': '#181c1c',
+    '--color-accent': '#00433c',
+    '--color-accent-foreground': '#ffffff',
+    '--color-accent-container': '#0f5c53',
+    '--color-accent-container-foreground': '#8ed2c6',
+    '--color-accent-soft': '#90d3c7',
+    '--color-secondary': '#904d00',
+    '--color-gold': '#d97706',
+    '--color-highlight': '#d97706',
+    '--color-surface': '#f7faf9',
+    '--color-surface-strong': '#ebeeed',
+    '--color-card': '#ffffff',
+    '--color-border': '#bec9c6',
+    '--color-ring': '#00433c',
+    '--color-destructive': '#ba1a1a',
+    '--color-success': '#2e6b34',
+    '--shadow-soft': '0 20px 60px -22px rgba(16, 20, 20, 0.18)',
   },
   dark: {
-    '--color-background': '#050d1d',
-    '--color-foreground': '#f1f5f9',
-    '--color-muted': '#cbd5f5',
-    '--color-muted-foreground': '#e2e8f0',
-    '--color-accent': '#e2e8f0',
-    '--color-accent-foreground': '#050d1d',
-    '--color-surface': '#0f1b33',
-    '--color-surface-strong': '#1f2d47',
-    '--color-border': '#30405e',
-    '--color-ring': '#cbd5f5',
-    '--shadow-soft': '0 20px 60px -20px rgba(148, 163, 184, 0.25)',
+    '--color-background': '#101414',
+    '--color-foreground': '#e0e3e2',
+    '--color-muted': '#bec9c6',
+    '--color-muted-foreground': '#e0e3e2',
+    '--color-accent': '#90d3c7',
+    '--color-accent-foreground': '#003731',
+    '--color-accent-container': '#0f5c53',
+    '--color-accent-container-foreground': '#8ed2c6',
+    '--color-accent-soft': '#90d3c7',
+    '--color-secondary': '#ffb77d',
+    '--color-gold': '#ffb77d',
+    '--color-highlight': '#ffb77d',
+    '--color-surface': '#101414',
+    '--color-surface-strong': '#1c2020',
+    '--color-card': '#0b0f0f',
+    '--color-border': '#3f4947',
+    '--color-ring': '#90d3c7',
+    '--color-destructive': '#ffb4ab',
+    '--color-success': '#8ed2c6',
+    '--shadow-soft': '0 20px 60px -20px rgba(0, 0, 0, 0.45)',
   },
 };
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
-function getInitialTheme(): Theme {
-  if (typeof window === 'undefined') {
-    return 'dark';
-  }
-  const storedTheme = localStorage.getItem(THEME_STORAGE_KEY) as Theme | null;
-  return storedTheme ?? 'dark';
-}
+/* Runs before first paint (injected in layout.tsx <head>) so the stored
+   theme is applied without a flash and without render-time localStorage
+   reads, which would break hydration. Keep in sync with themeTokens. */
+export const themeInitScript = `(function(){try{var t=localStorage.getItem("${THEME_STORAGE_KEY}");if(t!=="light"&&t!=="dark"){t="dark"}var r=document.documentElement,s=r.style;r.dataset.theme=t;r.style.colorScheme=t;r.classList.toggle("dark",t==="dark");var T=${JSON.stringify(themeTokens)};var v=T[t];for(var k in v){s.setProperty(k,v[k])}}catch(e){}})();`;
 
 function applyTheme(theme: Theme) {
   const root = document.documentElement;
@@ -63,16 +78,36 @@ function applyTheme(theme: Theme) {
 }
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setTheme] = useState<Theme>(() => getInitialTheme());
+  // Deterministic first render on server and client; the stored theme is
+  // synced after mount to avoid a hydration mismatch.
+  const [theme, setTheme] = useState<Theme>('dark');
+  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    if (typeof window === 'undefined') {
+    let stored: string | null = null;
+    try {
+      stored = localStorage.getItem(THEME_STORAGE_KEY);
+    } catch {
+      stored = null;
+    }
+    if (stored === 'light' || stored === 'dark') {
+      setTheme(stored);
+    }
+    setMounted(true);
+  }, []);
+
+  useEffect(() => {
+    if (!mounted) {
       return;
     }
 
     applyTheme(theme);
-    localStorage.setItem(THEME_STORAGE_KEY, theme);
-  }, [theme]);
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, theme);
+    } catch {
+      // Storage unavailable (private mode, blocked site data) — theme still applies for this visit.
+    }
+  }, [theme, mounted]);
 
   const toggleTheme = () => {
     setTheme((current) => (current === 'light' ? 'dark' : 'light'));

@@ -49,8 +49,8 @@ describe('TimelineItem', () => {
       </TimelineItem>
     );
 
-    expect(screen.getByText(/San Francisco/)).toBeInTheDocument();
-    expect(screen.getByText(/Jan 2020 - Present/)).toBeInTheDocument();
+    expect(screen.getByText(/San Francisco/i)).toBeInTheDocument();
+    expect(screen.getByText(/Jan 2020 - Present/i)).toBeInTheDocument();
   });
 
   it('renders with children content', () => {
@@ -102,7 +102,7 @@ describe('TimelineItem', () => {
     expect(container).toBeInTheDocument();
   });
 
-  it('has timeline styling with left padding', () => {
+  it('has elevated card styling', () => {
     const { container } = render(
       <TimelineItem
         title={mockExperience.title}
@@ -114,7 +114,8 @@ describe('TimelineItem', () => {
     );
 
     const article = container.querySelector('article');
-    expect(article).toHaveClass('pl-7');
+    expect(article).toHaveClass('rounded-xl');
+    expect(article).toHaveClass('bg-card');
   });
 
   it('has timeline dot indicator', () => {

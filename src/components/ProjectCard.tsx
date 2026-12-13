@@ -3,31 +3,38 @@ import type { ProjectItem } from "@/content/schema";
 
 interface ProjectCardProps {
   project: ProjectItem;
+  tone?: "featured" | "secondary";
 }
 
-export function ProjectCard({ project }: ProjectCardProps) {
+export function ProjectCard({ project, tone = "featured" }: ProjectCardProps) {
   const { company, client, links } = project;
   const metaLine = [company, client].filter(Boolean).join(" · ");
   const ctaLinks = links.filter((link) => !(link.label === "Experience" && link.href.startsWith("#")));
+  const isFeatured = tone === "featured";
 
   return (
-    <article className="flex flex-col gap-4 rounded-3xl border border-border bg-surface p-6 shadow-sm transition-transform hover:-translate-y-1 hover:shadow-[var(--shadow-soft)]">
-      <header className="flex items-center justify-between gap-4">
-        <h3 className="text-xl font-semibold text-foreground">{project.name}</h3>
-        <span className="text-xs uppercase tracking-[0.25em] text-muted">{project.year}</span>
+    <article
+      className={`flex h-full flex-col justify-between gap-4 rounded-xl border border-border transition-transform duration-200 hover:-translate-y-0.5 hover:border-accent ${
+        isFeatured ? "bg-card p-6 sm:p-8" : "bg-surface-strong p-5"
+      }`}
+    >
+      <header className="flex flex-col gap-2">
+        <div className="flex items-center justify-between gap-3">
+          <h3 className="font-body text-lg font-bold text-foreground">{project.name}</h3>
+          <span className={`font-mono text-xs tabular-nums ${isFeatured ? "text-accent" : "text-muted"}`}>
+            {project.year}
+          </span>
+        </div>
+        {metaLine ? (
+          <p className="font-mono text-xs uppercase text-muted">{metaLine}</p>
+        ) : null}
+        <p className="font-body text-[15px] leading-relaxed text-muted">{project.description}</p>
       </header>
-      {metaLine ? <p className="text-xs uppercase tracking-[0.25em] text-muted">{metaLine}</p> : null}
-      <p className="text-base text-muted-foreground">{project.description}</p>
-      <ul className="flex flex-wrap gap-2 text-sm text-muted">
-        {project.technologies.map((tech) => (
-          <li
-            key={tech}
-            className="rounded-full border border-border bg-surface-strong/70 px-3 py-1 text-xs font-medium text-muted"
-          >
-            {tech}
-          </li>
-        ))}
-      </ul>
+      <footer className={`flex flex-wrap gap-2 border-t border-border pt-4 ${isFeatured ? "" : "border-t-0 pt-2"}`}>
+        <span className="font-mono text-xs text-muted">
+          {project.technologies.join(" · ")}
+        </span>
+      </footer>
       {ctaLinks.length > 0 ? (
         <div className="flex flex-wrap gap-3">
           {ctaLinks.map((link) => {
@@ -36,7 +43,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
               <CTAButton
                 key={`${project.name}-${link.href}`}
                 href={link.href}
-                className="border border-border bg-transparent text-foreground hover:bg-surface-strong/70"
+                variant="secondary"
                 target={isExternal ? "_blank" : undefined}
                 rel={isExternal ? "noreferrer" : undefined}
               >

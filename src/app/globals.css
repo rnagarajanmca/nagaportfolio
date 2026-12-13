@@ -1,36 +1,61 @@
 @import "tailwindcss";
 
-/* Tailwind CSS v4 theme tokens (lint may warn about @theme — safe to ignore) */
+/* Stitch design uses darkMode: 'class' — dark: utilities follow the
+   .dark class the ThemeProvider toggles, not the OS preference. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Holiday editorial theme: deep teal primary, warm amber accent.
+   Colors stay non-inline so ThemeProvider can switch them at runtime.
+   Fonts are plain classes below — @theme font tokens referencing
+   next/font vars resolve at :root where those vars don't exist. */
 @theme {
-  --color-background: #eef2f7;
-  --color-foreground: #0d1726;
-  --color-muted: #3f4d63;
-  --color-muted-foreground: #1f2a3d;
-  --color-accent: #174a76;
-  --color-accent-foreground: #f6f9fc;
-  --color-surface: #ffffff;
-  --color-surface-strong: #d7dfeb;
-  --color-border: #c0c9d8;
-  --color-ring: #174a76;
-  --shadow-soft: 0 20px 60px -22px rgba(13, 23, 38, 0.25);
+  --color-background: #f7faf9;
+  --color-foreground: #181c1c;
+  --color-muted: #3f4947;
+  --color-muted-foreground: #181c1c;
+  --color-accent: #00433c;
+  --color-accent-foreground: #ffffff;
+  --color-accent-container: #0f5c53;
+  --color-accent-container-foreground: #8ed2c6;
+  --color-accent-soft: #90d3c7;
+  --color-secondary: #904d00;
+  --color-gold: #d97706;
+  --color-highlight: #d97706;
+  --color-surface: #f7faf9;
+  --color-surface-strong: #ebeeed;
+  --color-card: #ffffff;
+  --color-border: #bec9c6;
+  --color-ring: #00433c;
+  --color-destructive: #ba1a1a;
+  --color-success: #2e6b34;
+  --shadow-soft: 0 20px 60px -22px rgba(16, 20, 20, 0.18);
   --ease-emphasized: cubic-bezier(0.16, 1, 0.3, 1);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --ease-state-change: cubic-bezier(0.2, 0, 0, 1);
 }
 
 @theme dark {
-  --color-background: #050d1d;
-  --color-foreground: #f1f5f9;
-  --color-muted: #cbd5f5;
-  --color-muted-foreground: #e2e8f0;
-  --color-accent: #e2e8f0;
-  --color-accent-foreground: #050d1d;
-  --color-surface: #0f1b33;
-  --color-surface-strong: #1f2d47;
-  --color-border: #30405e;
-  --color-ring: #cbd5f5;
-  --shadow-soft: 0 20px 60px -20px rgba(148, 163, 184, 0.25);
+  --color-background: #101414;
+  --color-foreground: #e0e3e2;
+  --color-muted: #bec9c6;
+  --color-muted-foreground: #e0e3e2;
+  --color-accent: #90d3c7;
+  --color-accent-foreground: #003731;
+  --color-accent-container: #0f5c53;
+  --color-accent-container-foreground: #8ed2c6;
+  --color-accent-soft: #90d3c7;
+  --color-secondary: #ffb77d;
+  --color-gold: #ffb77d;
+  --color-highlight: #ffb77d;
+  --color-surface: #101414;
+  --color-surface-strong: #1c2020;
+  --color-card: #0b0f0f;
+  --color-border: #3f4947;
+  --color-ring: #90d3c7;
+  --color-destructive: #ffb4ab;
+  --color-success: #8ed2c6;
+  --shadow-soft: 0 20px 60px -20px rgba(0, 0, 0, 0.45);
   --ease-emphasized: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-state-change: cubic-bezier(0.2, 0, 0, 1);
 }
 
 * {
@@ -44,6 +69,161 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Font family utilities wired to next/font variables (set on <body>) */
+.font-display {
+  font-family: var(--font-cormorant), "Cormorant Garamond", serif;
+}
+
+.font-body,
+.font-sans {
+  font-family: var(--font-lato), "Lato", sans-serif;
+}
+
+.font-mono {
+  font-family: var(--font-source-code), "Source Code Pro", monospace;
+}
+
+/* ---- Holiday winter scene ---- */
+@keyframes snow-fall {
+  0% {
+    transform: translate3d(0, -16px, 0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.75;
+  }
+  85% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate3d(24px, 440px, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes ski-slide {
+  0% {
+    transform: translate3d(-80px, 286px, 0) rotate(8deg);
+    opacity: 0;
+  }
+  8% {
+    transform: translate3d(40px, 298px, 0) rotate(7deg);
+    opacity: 1;
+  }
+  20% {
+    transform: translate3d(145px, 308px, 0) rotate(6deg);
+    opacity: 1;
+  }
+  32% {
+    transform: translate3d(275px, 319px, 0) rotate(5deg);
+    opacity: 1;
+  }
+  42% {
+    transform: translate3d(440px, 330px, 0) rotate(3deg);
+    opacity: 1;
+  }
+  50% {
+    transform: translate3d(640px, 339px, 0) rotate(0deg);
+    opacity: 1;
+  }
+  58% {
+    transform: translate3d(840px, 344px, 0) rotate(-2deg);
+    opacity: 1;
+  }
+  68% {
+    transform: translate3d(1005px, 338px, 0) rotate(-4deg);
+    opacity: 1;
+  }
+  80% {
+    transform: translate3d(1135px, 330px, 0) rotate(-5deg);
+    opacity: 1;
+  }
+  92% {
+    transform: translate3d(1245px, 322px, 0) rotate(-5deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(1340px, 316px, 0) rotate(-6deg);
+    opacity: 0;
+  }
+}
+
+@keyframes arm-wave {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-16deg);
+  }
+}
+
+@keyframes eye-blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  95%,
+  97% {
+    transform: scaleY(0.12);
+  }
+}
+
+.snowflake {
+  animation: snow-fall var(--dur, 9s) linear infinite;
+  animation-delay: var(--delay, 0s);
+  will-change: transform, opacity;
+}
+
+.skier-glide {
+  opacity: 0;
+  transform: translate3d(-80px, 286px, 0);
+}
+
+/* Percent-based ski path so the character crosses any viewport width */
+@media (min-width: 768px) {
+  .skier-glide.skier-active {
+    animation: ski-slide 13s linear infinite;
+    animation-delay: 0.4s;
+    animation-fill-mode: backwards;
+  }
+}
+
+.snowman-arm {
+  transform-box: fill-box;
+  transform-origin: 100% 100%;
+  animation: arm-wave 2.6s ease-in-out infinite;
+}
+
+.snowman-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: eye-blink 4.2s ease-in-out infinite;
+}
+
+/* Snow pause is toggled on <html> by the snow toggle button */
+html.snow-paused .snowflake,
+html.snow-paused .skier-glide,
+html.snow-paused .snowman-arm,
+html.snow-paused .snowman-eyes {
+  animation-play-state: paused;
+}
+
+html.snow-paused .snowflake {
+  opacity: 0.15 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowflake,
+  .skier-glide,
+  .snowman-arm,
+  .snowman-eyes {
+    animation: none !important;
+  }
+}
+
+/* ---- Editorial motion ---- */
 @keyframes fade-up {
   from {
     opacity: 0;
@@ -89,44 +269,14 @@ body {
   display: inline-block;
   width: 2px;
   height: 1.2em;
-  background-color: #f05454;
+  background-color: var(--color-gold);
   border-radius: 9999px;
   animation: cursor-blink 1s step-end infinite;
   margin-left: 2px;
 }
 
-.project-experience-link {
-  position: relative;
-  transition: color 200ms var(--ease-emphasized);
-}
-
-.project-experience-link::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -2px;
-  height: 1px;
-  background: currentColor;
-  opacity: 0.2;
-  transform: scaleX(0.4);
-  transform-origin: left center;
-  transition: opacity 200ms var(--ease-emphasized), transform 200ms var(--ease-emphasized);
-}
-
-.project-experience-link:hover::after,
-.project-experience-link:focus-visible::after {
-  opacity: 0.6;
-  transform: scaleX(1);
-}
-
-.project-experience-link__arrow {
-  transition: transform 200ms var(--ease-emphasized);
-}
-
-.project-experience-link:hover .project-experience-link__arrow,
-.project-experience-link:focus-visible .project-experience-link__arrow {
-  transform: translateX(2px);
+section[id] {
+  scroll-margin-top: 76px;
 }
 
 @media (prefers-reduced-motion: reduce) {
