@@ -130,7 +130,7 @@ export function SnowToggle({ className = "" }: { className?: string }) {
       onClick={() => setPaused((value) => !value)}
       aria-label="Toggle winter snowfall animation"
       aria-pressed={!paused}
-      className={`inline-flex h-10 w-10 items-center justify-center rounded border border-border bg-card text-accent transition-colors duration-200 hover:border-accent hover:bg-surface-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${className}`.trim()}
+      className={`inline-flex h-9 w-9 items-center justify-center rounded border border-border bg-card text-accent transition-colors duration-200 hover:border-accent hover:bg-surface-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:h-10 sm:w-10 ${className}`.trim()}
     >
       <svg viewBox="0 0 24 24" fill="none" aria-hidden className="h-5 w-5">
         <path

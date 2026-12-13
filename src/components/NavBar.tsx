@@ -53,6 +53,11 @@ export function NavBar({ links, brand, rightSlot }: NavBarProps) {
     setMenuOpen(false);
   };
 
+  const nameParts = brand.split(" ");
+  const shortName = nameParts.length > 1
+    ? `${nameParts[0]} ${nameParts[nameParts.length - 1].charAt(0)}.`
+    : brand;
+
   const linkClassName = (isActive: boolean) =>
     `font-bold transition-colors duration-200 ${
       isActive ? "text-accent" : "text-muted hover:text-accent"
@@ -62,20 +67,19 @@ export function NavBar({ links, brand, rightSlot }: NavBarProps) {
     <header className="sticky top-0 z-50 border-b border-border bg-surface">
       <nav
         aria-label="Primary navigation"
-        className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-5 sm:px-8"
+        className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:gap-6 sm:px-8"
       >
-        <span className="flex items-center gap-3">
+        <span className="flex min-w-0 items-center gap-3 sm:gap-3">
           <span
             aria-hidden
-            className="inline-flex h-8 w-8 items-center justify-center rounded-md bg-accent text-xs font-bold text-accent-foreground"
+            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-accent text-xs font-bold text-accent-foreground"
           >
-            {brand
-              .split(" ")
-              .map((word) => word.charAt(0))
-              .slice(0, 2)
-              .join("")}
+            {nameParts.map((word) => word.charAt(0)).slice(0, 2).join("")}
           </span>
-          <span className="text-lg font-bold text-foreground">{brand}</span>
+          <span className="truncate text-lg font-bold text-foreground">
+            <span className="sm:hidden">{shortName}</span>
+            <span className="hidden sm:inline">{brand}</span>
+          </span>
         </span>
 
         <div className="hidden items-center gap-6 lg:flex">
@@ -94,13 +98,13 @@ export function NavBar({ links, brand, rightSlot }: NavBarProps) {
           </ul>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
           {rightSlot}
-          <ThemeToggle />
+          <ThemeToggle className="max-sm:px-2.5" />
           <button
             type="button"
             onClick={() => setMenuOpen((open) => !open)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded border border-border bg-card text-muted transition hover:border-accent hover:text-accent lg:hidden"
+            className="inline-flex h-9 w-9 items-center justify-center rounded border border-border bg-card text-muted transition hover:border-accent hover:text-accent sm:h-10 sm:w-10 lg:hidden"
             aria-expanded={menuOpen}
             aria-label="Toggle navigation menu"
             aria-controls="mobile-navigation"

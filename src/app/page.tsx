@@ -115,13 +115,15 @@ export default function Home() {
       </a>
       <NavBar links={navigation} brand={hero.name} rightSlot={<SnowToggle />} />
       <main id="main-content" className="flex flex-col">
-        {/* Centered editorial masthead with animated snowfield and winter horizon */}
+        {/* Centered editorial masthead with animated snowfield and winter horizon.
+            min-height keeps hero + metrics at one full screen so the About
+            section starts below the fold. */}
         <section
           id="home"
-          className="relative overflow-hidden border-b border-border bg-surface-strong"
+          className="relative flex items-center overflow-hidden border-b border-border bg-surface-strong min-h-[calc(100svh-14.5rem)]"
         >
           <WinterScene />
-          <div className="relative z-10 mx-auto flex max-w-4xl flex-col items-center gap-6 px-5 py-20 text-center sm:px-8 sm:py-24">
+          <div className="relative z-10 mx-auto flex max-w-4xl flex-col items-center gap-6 px-5 pt-16 pb-20 text-center sm:px-8 sm:pt-20 sm:pb-24">
             <p className="font-mono text-xs uppercase tracking-wide text-accent">{hero.title}</p>
             <div className="flex flex-col items-center gap-3">
               <h1 className="font-display text-5xl font-bold leading-tight tracking-tight text-foreground text-balance sm:text-6xl">

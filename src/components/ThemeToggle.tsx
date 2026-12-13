@@ -28,10 +28,10 @@ export function ThemeToggle({ size = "default", className = "" }: ThemeTogglePro
       aria-label={`Switch to ${nextTheme} mode`}
       title={`Current theme: ${theme}`}
     >
-      <span className={size === "compact" ? "min-w-[3rem] text-center" : "inline-block w-12 text-center"}>
+      <span className={size === "compact" ? "min-w-[3rem] text-center" : "inline-block w-12 max-sm:w-7 text-center"}>
         {theme === "light" ? "Light" : "Dark"}
       </span>
-      {size === "compact" ? null : <span className="text-[10px] text-muted-foreground">MODE</span>}
+      {size === "compact" ? null : <span className="max-sm:hidden text-[10px] text-muted-foreground">MODE</span>}
     </button>
   );
 }
