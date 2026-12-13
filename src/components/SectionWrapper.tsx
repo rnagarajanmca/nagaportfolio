@@ -17,7 +17,7 @@ export function SectionWrapper({
   subtitle,
   children,
   density = "default",
-  scrollMarginClass = "scroll-mt-16 sm:scroll-mt-28",
+  scrollMarginClass = "scroll-mt-16",
   className = "",
   fillViewport = false,
 }: SectionWrapperProps) {

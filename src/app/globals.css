@@ -270,7 +270,8 @@ html.snow-paused .snowflake {
 }
 
 section[id] {
-  scroll-margin-top: 76px;
+  /* Header is h-16 (64px) — anchors land flush under its bottom border. */
+  scroll-margin-top: 64px;
 }
 
 @media (prefers-reduced-motion: reduce) {
