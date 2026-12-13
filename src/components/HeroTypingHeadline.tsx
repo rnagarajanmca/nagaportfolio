@@ -91,7 +91,7 @@ export function HeroTypingHeadline({
 
   return (
     <div
-      className={`group inline-flex items-center gap-4 rounded-full border border-border/60 bg-surface/80 px-5 py-3 text-sm text-foreground shadow-[var(--shadow-soft)] backdrop-blur transition hover:border-ring/50 ${className}`
+      className={`inline-flex items-center gap-3 rounded-full border border-border/70 bg-surface/60 px-4 py-2 text-sm text-foreground backdrop-blur transition hover:border-ring/50 ${className}`
         .replace(/\s+/g, " ")
         .trim()}
       aria-live="polite"
@@ -99,7 +99,7 @@ export function HeroTypingHeadline({
     >
       <span
         aria-hidden
-        className={`inline-flex h-9 w-9 items-center justify-center rounded-2xl border bg-surface-strong/60 text-base shadow-[0_12px_28px_-16px_rgba(12,18,24,0.35)] ${
+        className={`inline-flex h-7 w-7 items-center justify-center rounded-full border bg-surface-strong/60 text-sm ${
           focusIconThemes[phraseIndex % focusIconThemes.length]
         }`
           .replace(/\s+/g, " ")
@@ -107,10 +107,10 @@ export function HeroTypingHeadline({
       >
         {focusIcons[phraseIndex % focusIcons.length]}
       </span>
-      <div className="flex flex-col gap-1">
-        <span className="text-xs uppercase tracking-[0.25em] text-muted">Focus areas</span>
+      <div className="flex flex-col items-start gap-0.5">
+        <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-gold">Focus areas</span>
         <span
-          className="flex items-center gap-2 text-base font-semibold text-foreground"
+          className="flex items-center gap-2 text-sm font-semibold text-foreground"
           style={{ minWidth: `${Math.min(Math.max(displayed.length, 1) + 1, 36)}ch` }}
         >
           {displayed || "\u00a0"}

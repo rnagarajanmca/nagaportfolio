@@ -43,7 +43,7 @@ export const siteContent: SiteContent = {
       },
     ],
     cta: [
-      { label: "View Experience", href: "#experience", variant: "secondary" },
+      { label: "View Experience", href: "#experience", variant: "primary" },
     ],
     social: [
       { platform: "LinkedIn", href: "https://www.linkedin.com/in/nagarajanr0" },

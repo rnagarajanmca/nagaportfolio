@@ -31,7 +31,7 @@ describe('HeroTypingHeadline', () => {
     const phrases = ['Engineer'];
     const { container } = render(<HeroTypingHeadline phrases={phrases} />);
 
-    const iconSpan = container.querySelector('.inline-flex.h-9.w-9');
+    const iconSpan = container.querySelector('.inline-flex.h-7.w-7');
     expect(iconSpan).toBeInTheDocument();
     expect(iconSpan).toHaveAttribute('aria-hidden', 'true');
   });

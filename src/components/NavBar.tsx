@@ -64,7 +64,19 @@ export function NavBar({ links, brand, rightSlot }: NavBarProps) {
         aria-label="Primary navigation"
         className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-5 sm:px-8"
       >
-        <span className="text-lg font-bold text-foreground">{brand}</span>
+        <span className="flex items-center gap-3">
+          <span
+            aria-hidden
+            className="inline-flex h-8 w-8 items-center justify-center rounded-md bg-accent text-xs font-bold text-accent-foreground"
+          >
+            {brand
+              .split(" ")
+              .map((word) => word.charAt(0))
+              .slice(0, 2)
+              .join("")}
+          </span>
+          <span className="text-lg font-bold text-foreground">{brand}</span>
+        </span>
 
         <div className="hidden items-center gap-6 lg:flex">
           <ul className="flex items-center gap-6 text-sm">

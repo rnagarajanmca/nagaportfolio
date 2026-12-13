@@ -65,12 +65,12 @@ function WinterHorizon() {
     >
       {/* Distant snow slope */}
       <path
-        d="M0 420 L0 300 C240 270 460 340 720 315 C960 292 1140 330 1280 295 L1280 420 Z"
+        d="M0 420 L0 288 C240 258 460 330 720 302 C960 280 1140 320 1280 284 L1280 420 Z"
         className="fill-accent-container/15"
       />
       {/* Foreground snow drift */}
       <path
-        d="M0 420 L0 335 C280 310 520 385 820 368 C1020 356 1160 326 1280 340 L1280 420 Z"
+        d="M0 420 L0 322 C280 298 520 372 820 354 C1020 342 1160 312 1280 326 L1280 420 Z"
         className="fill-accent/20"
       />
       {/* Sliding skier character */}
@@ -84,23 +84,24 @@ function WinterHorizon() {
         <path d="M6 -11 Q11 -17 16 -11 Z" className="fill-gold" />
         <path d="M8 2 L-8 18" className="stroke-accent-container" strokeWidth="1.8" strokeLinecap="round" />
       </g>
-      {/* Cheerful snowman with blinking eyes and carrot nose */}
-      <g opacity="0.92">
-        <circle cx="1140" cy="368" r="16" className="fill-card stroke-accent-container dark:stroke-accent-soft" strokeWidth="1.5" />
-        <circle cx="1140" cy="346" r="12" className="fill-card stroke-accent-container dark:stroke-accent-soft" strokeWidth="1.5" />
-        <circle cx="1140" cy="328" r="8.5" className="fill-card stroke-accent-container dark:stroke-accent-soft" strokeWidth="1.5" />
-        <circle cx="1140" cy="344" r="1.3" className="fill-foreground" />
-        <circle cx="1140" cy="350" r="1.3" className="fill-foreground" />
+      {/* Cheerful snowman with blinking eyes and carrot nose — pale body so
+          it stays visible against the dark slope, as in the Stitch design */}
+      <g opacity="0.95">
+        <circle cx="1140" cy="368" r="16" className="fill-card dark:fill-[#e3eeec] stroke-accent-container/60" strokeWidth="1.2" />
+        <circle cx="1140" cy="346" r="12" className="fill-card dark:fill-[#e3eeec] stroke-accent-container/60" strokeWidth="1.2" />
+        <circle cx="1140" cy="328" r="8.5" className="fill-card dark:fill-[#e3eeec] stroke-accent-container/60" strokeWidth="1.2" />
+        <circle cx="1140" cy="344" r="1.3" className="fill-[#1c2a28] dark:fill-[#243230]" />
+        <circle cx="1140" cy="350" r="1.3" className="fill-[#1c2a28] dark:fill-[#243230]" />
         <g className="snowman-eyes">
-          <circle cx="1136.8" cy="325.8" r="1.4" className="fill-foreground" />
-          <circle cx="1143.2" cy="325.8" r="1.4" className="fill-foreground" />
+          <circle cx="1136.8" cy="325.8" r="1.4" className="fill-[#1c2a28] dark:fill-[#243230]" />
+          <circle cx="1143.2" cy="325.8" r="1.4" className="fill-[#1c2a28] dark:fill-[#243230]" />
         </g>
         <polygon points="1140,328 1133,329.5 1140,331" className="fill-gold" />
         <path d="M1132 335 Q1140 339 1148 335" className="stroke-gold" strokeWidth="3.5" strokeLinecap="round" />
-        <rect x="1132" y="312" width="16" height="9" rx="1" className="fill-accent dark:fill-accent-soft" />
-        <line x1="1129" y1="321" x2="1151" y2="321" className="stroke-accent dark:stroke-accent-soft" strokeWidth="2" />
-        <path className="snowman-arm stroke-accent-container dark:stroke-accent-soft" d="M1128 344 L1114 332" strokeWidth="2" strokeLinecap="round" fill="none" />
-        <path d="M1152 344 L1164 338" className="stroke-accent-container dark:stroke-accent-soft" strokeWidth="2" strokeLinecap="round" />
+        <rect x="1132" y="312" width="16" height="9" rx="1" className="fill-accent-container" />
+        <line x1="1129" y1="321" x2="1151" y2="321" className="stroke-accent-container" strokeWidth="2" />
+        <path className="snowman-arm stroke-accent-container" d="M1128 344 L1114 332" strokeWidth="2" strokeLinecap="round" fill="none" />
+        <path d="M1152 344 L1164 338" className="stroke-accent-container" strokeWidth="2" strokeLinecap="round" />
       </g>
     </svg>
   );
