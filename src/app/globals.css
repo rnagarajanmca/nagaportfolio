@@ -18,13 +18,14 @@
   --color-accent-container: #065f46;
   --color-accent-container-foreground: #a7f3d0;
   --color-accent-soft: #d1fae5;
-  --color-secondary: #b45309;
-  --color-gold: #b45309;
-  --color-highlight: #b45309;
+  --color-secondary: #92400e;
+  --color-gold: #92400e;
+  --color-highlight: #92400e;
   --color-surface: #fafaf9;
   --color-surface-strong: #ededeb;
   --color-card: #ffffff;
   --color-border: #dde1dd;
+  --color-border-strong: #8a968d;
   --color-ring: #047857;
   --color-destructive: #ba1a1a;
   --color-success: #047857;
@@ -33,7 +34,7 @@
   --ease-state-change: cubic-bezier(0.2, 0, 0, 1);
 }
 
-@theme dark {
+.dark {
   --color-background: #0d1117;
   --color-foreground: #e6edf3;
   --color-muted: #8b949e;
@@ -58,8 +59,24 @@
   --ease-state-change: cubic-bezier(0.2, 0, 0, 1);
 }
 
-* {
-  border-color: var(--color-border);
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+}
+
+/* Tailwind emits static hex values for opacity-modifier utilities, which
+   cannot follow the theme switch — pin them to the live token instead. */
+.fill-accent-container\/15 {
+  fill: color-mix(in oklab, var(--color-accent-container) 15%, transparent);
+}
+
+.fill-accent\/20 {
+  fill: color-mix(in oklab, var(--color-accent) 20%, transparent);
+}
+
+.bg-accent\/60 {
+  background-color: color-mix(in oklab, var(--color-accent) 60%, transparent);
 }
 
 body {

@@ -8,7 +8,7 @@ interface CTAButtonProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
 export function CTAButton({ children, className = "", variant = "primary", href, target, rel, ...rest }: CTAButtonProps) {
   const variantClassName =
     variant === "secondary"
-      ? "border border-border bg-transparent text-accent hover:bg-surface-strong hover:border-accent"
+      ? "border border-border-strong bg-transparent text-accent hover:bg-surface-strong hover:border-accent"
       : "border border-accent bg-accent text-accent-foreground hover:bg-accent-container";
 
   const computedTarget = href?.startsWith("mailto:") ? undefined : target;
