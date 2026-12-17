@@ -99,18 +99,18 @@ function WinterHorizon() {
         {/* Cheerful snowman with blinking eyes and carrot nose — pale body so
             it stays visible against the dark slope, as in the Stitch design */}
         <g opacity="0.95">
-          <circle cx="1140" cy="368" r="16" className="fill-card dark:fill-[#e3eeec] stroke-accent-container/60 dark:stroke-accent-soft/80" strokeWidth="1.5" />
-          <circle cx="1140" cy="346" r="12" className="fill-card dark:fill-[#e3eeec] stroke-accent-container/60 dark:stroke-accent-soft/80" strokeWidth="1.5" />
-          <circle cx="1140" cy="328" r="8.5" className="fill-card dark:fill-[#e3eeec] stroke-accent-container/60 dark:stroke-accent-soft/80" strokeWidth="1.5" />
-          <circle cx="1140" cy="344" r="1.3" className="fill-[#1c2a28] dark:fill-[#243230]" />
-          <circle cx="1140" cy="350" r="1.3" className="fill-[#1c2a28] dark:fill-[#243230]" />
+          <circle cx="1140" cy="368" r="16" className="fill-card dark:fill-[#e8f3ec] stroke-accent-container/60 dark:stroke-accent-soft/80" strokeWidth="1.5" />
+          <circle cx="1140" cy="346" r="12" className="fill-card dark:fill-[#e8f3ec] stroke-accent-container/60 dark:stroke-accent-soft/80" strokeWidth="1.5" />
+          <circle cx="1140" cy="328" r="8.5" className="fill-card dark:fill-[#e8f3ec] stroke-accent-container/60 dark:stroke-accent-soft/80" strokeWidth="1.5" />
+          <circle cx="1140" cy="344" r="1.3" className="fill-[#1c2a28] dark:fill-[#233329]" />
+          <circle cx="1140" cy="350" r="1.3" className="fill-[#1c2a28] dark:fill-[#233329]" />
           <g className="snowman-eyes">
-            <circle cx="1136.8" cy="325.8" r="1.4" className="fill-[#1c2a28] dark:fill-[#243230]" />
-            <circle cx="1143.2" cy="325.8" r="1.4" className="fill-[#1c2a28] dark:fill-[#243230]" />
+            <circle cx="1136.8" cy="325.8" r="1.4" className="fill-[#1c2a28] dark:fill-[#233329]" />
+            <circle cx="1143.2" cy="325.8" r="1.4" className="fill-[#1c2a28] dark:fill-[#233329]" />
           </g>
           <polygon points="1140,328 1133,329.5 1140,331" className="fill-gold" />
           <path d="M1132 335 Q1140 339 1148 335" className="stroke-gold" strokeWidth="3.5" strokeLinecap="round" />
-          <rect x="1132" y="312" width="16" height="9" rx="1" className="fill-accent-container dark:fill-[#123f39]" />
+          <rect x="1132" y="312" width="16" height="9" rx="1" className="fill-accent-container dark:fill-[#14532d]" />
           <line x1="1129" y1="321" x2="1151" y2="321" className="stroke-accent-container dark:stroke-accent-soft/80" strokeWidth="2" />
           <path className="snowman-arm stroke-accent-container dark:stroke-accent-soft" d="M1128 344 L1114 332" strokeWidth="2.2" strokeLinecap="round" fill="none" />
           <path d="M1152 344 L1164 338" className="stroke-accent-container dark:stroke-accent-soft" strokeWidth="2.2" strokeLinecap="round" />
