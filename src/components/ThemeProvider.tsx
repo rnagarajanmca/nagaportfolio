@@ -1,6 +1,6 @@
 'use client';
 
-import { createContext, useContext, useEffect, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useSyncExternalStore } from 'react';
 
 type Theme = 'light' | 'dark';
 
@@ -13,42 +13,96 @@ const THEME_STORAGE_KEY = 'portfolio-theme';
 
 const themeTokens: Record<Theme, Record<string, string>> = {
   light: {
-    '--color-background': '#eef2f7',
-    '--color-foreground': '#0d1726',
-    '--color-muted': '#3f4d63',
-    '--color-muted-foreground': '#1f2a3d',
-    '--color-accent': '#174a76',
-    '--color-accent-foreground': '#f6f9fc',
-    '--color-surface': '#ffffff',
-    '--color-surface-strong': '#d7dfeb',
-    '--color-border': '#c0c9d8',
-    '--color-ring': '#174a76',
-    '--shadow-soft': '0 20px 60px -22px rgba(13, 23, 38, 0.25)',
+    '--color-background': '#fafaf9',
+    '--color-foreground': '#111827',
+    '--color-muted': '#4b5563',
+    '--color-muted-foreground': '#111827',
+    '--color-accent': '#047857',
+    '--color-accent-foreground': '#ffffff',
+    '--color-accent-container': '#065f46',
+    '--color-accent-container-foreground': '#a7f3d0',
+    '--color-accent-soft': '#d1fae5',
+    '--color-secondary': '#92400e',
+    '--color-gold': '#92400e',
+    '--color-highlight': '#92400e',
+    '--color-surface': '#fafaf9',
+    '--color-surface-strong': '#ededeb',
+    '--color-card': '#ffffff',
+    '--color-border': '#dde1dd',
+    '--color-border-strong': '#8a968d',
+    '--color-ring': '#047857',
+    '--color-destructive': '#ba1a1a',
+    '--color-success': '#047857',
+    '--shadow-soft': '0 20px 60px -22px rgba(13, 17, 23, 0.18)',
   },
   dark: {
-    '--color-background': '#050d1d',
-    '--color-foreground': '#f1f5f9',
-    '--color-muted': '#cbd5f5',
-    '--color-muted-foreground': '#e2e8f0',
-    '--color-accent': '#e2e8f0',
-    '--color-accent-foreground': '#050d1d',
-    '--color-surface': '#0f1b33',
-    '--color-surface-strong': '#1f2d47',
-    '--color-border': '#30405e',
-    '--color-ring': '#cbd5f5',
-    '--shadow-soft': '0 20px 60px -20px rgba(148, 163, 184, 0.25)',
+    '--color-background': '#0d1117',
+    '--color-foreground': '#e6edf3',
+    '--color-muted': '#8b949e',
+    '--color-muted-foreground': '#e6edf3',
+    '--color-accent': '#4ade80',
+    '--color-accent-foreground': '#052e16',
+    '--color-accent-container': '#166534',
+    '--color-accent-container-foreground': '#a7f3d0',
+    '--color-accent-soft': '#86efac',
+    '--color-secondary': '#f5c97b',
+    '--color-gold': '#f5c97b',
+    '--color-highlight': '#f5c97b',
+    '--color-surface': '#0d1117',
+    '--color-surface-strong': '#151b23',
+    '--color-card': '#161b22',
+    '--color-border': '#283040',
+    '--color-border-strong': '#5e6b62',
+    '--color-ring': '#4ade80',
+    '--color-destructive': '#ffb4ab',
+    '--color-success': '#4ade80',
+    '--shadow-soft': '0 20px 60px -20px rgba(0, 0, 0, 0.45)',
   },
 };
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
-function getInitialTheme(): Theme {
-  if (typeof window === 'undefined') {
+/* Theme lives in localStorage as the external store. useSyncExternalStore
+   hydrates with the server snapshot ('dark', matching the SSR HTML) and
+   re-renders to the stored value after mount — no mismatch, no
+   setState-in-effect. */
+const themeListeners = new Set<() => void>();
+
+function subscribe(callback: () => void) {
+  themeListeners.add(callback);
+  window.addEventListener('storage', callback);
+  return () => {
+    themeListeners.delete(callback);
+    window.removeEventListener('storage', callback);
+  };
+}
+
+function getServerTheme(): Theme {
+  return 'dark';
+}
+
+function getStoredTheme(): Theme {
+  try {
+    const stored = localStorage.getItem(THEME_STORAGE_KEY);
+    return stored === 'light' ? 'light' : 'dark';
+  } catch {
     return 'dark';
   }
-  const storedTheme = localStorage.getItem(THEME_STORAGE_KEY) as Theme | null;
-  return storedTheme ?? 'dark';
 }
+
+function writeTheme(theme: Theme) {
+  try {
+    localStorage.setItem(THEME_STORAGE_KEY, theme);
+  } catch {
+    // Storage unavailable (private mode, blocked site data) — theme still applies for this visit.
+  }
+  themeListeners.forEach((notify) => notify());
+}
+
+/* Runs before first paint (injected in layout.tsx <head>) so the stored
+   theme is applied without a flash and without render-time localStorage
+   reads, which would break hydration. Keep in sync with themeTokens. */
+export const themeInitScript = `(function(){try{var t=localStorage.getItem("${THEME_STORAGE_KEY}");if(t!=="light"&&t!=="dark"){t="dark"}var r=document.documentElement,s=r.style;r.dataset.theme=t;r.style.colorScheme=t;r.classList.toggle("dark",t==="dark");var T=${JSON.stringify(themeTokens)};var v=T[t];for(var k in v){s.setProperty(k,v[k])}}catch(e){}})();`;
 
 function applyTheme(theme: Theme) {
   const root = document.documentElement;
@@ -63,20 +117,15 @@ function applyTheme(theme: Theme) {
 }
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setTheme] = useState<Theme>(() => getInitialTheme());
+  const theme = useSyncExternalStore(subscribe, getStoredTheme, getServerTheme);
 
   useEffect(() => {
-    if (typeof window === 'undefined') {
-      return;
-    }
-
     applyTheme(theme);
-    localStorage.setItem(THEME_STORAGE_KEY, theme);
   }, [theme]);
 
-  const toggleTheme = () => {
-    setTheme((current) => (current === 'light' ? 'dark' : 'light'));
-  };
+  const toggleTheme = useCallback(() => {
+    writeTheme(getStoredTheme() === 'light' ? 'dark' : 'light');
+  }, []);
 
   const value: ThemeContextType = {
     theme,

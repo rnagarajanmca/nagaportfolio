@@ -9,8 +9,8 @@ describe("SectionWrapper", () => {
       </SectionWrapper>
     );
 
-    expect(screen.getByRole("heading", { level: 2, name: "Test Title" })).toBeInTheDocument();
-    expect(screen.getByText("Subtitle")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 2, name: "Subtitle" })).toBeInTheDocument();
+    expect(screen.getByText("Test Title")).toBeInTheDocument();
     expect(screen.getByText("Child content")).toBeInTheDocument();
   });
 });

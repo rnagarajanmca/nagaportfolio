@@ -1,11 +1,13 @@
 import { CTAButton } from "@/components/CTAButton";
 import { ContactForm } from "@/components/ContactForm";
+import { DisclosureRoles } from "@/components/DisclosureRoles";
 import { NavBar } from "@/components/NavBar";
 import { ProjectCard } from "@/components/ProjectCard";
 import { ScrollToTop } from "@/components/ScrollToTop";
 import { SectionWrapper } from "@/components/SectionWrapper";
-import { SkillTag } from "@/components/SkillTag";
+import { SkillExplorer } from "@/components/SkillExplorer";
 import { TimelineItem } from "@/components/TimelineItem";
+import { SnowToggle, WinterScene } from "@/components/WinterScene";
 import { siteContent } from "@/content/site";
 import { HeroTypingHeadline } from "@/components/HeroTypingHeadline";
 import type { ComponentType, SVGProps } from "react";
@@ -62,7 +64,11 @@ export default function Home() {
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://nagarajanr.com";
   const linkedInUrl = hero.social.find((s) => s.platform === "LinkedIn")?.href || "";
   const email = contact.email;
-  const showHeroMetrics = false;
+
+  const featuredRoles = experience.slice(0, 3);
+  const earlierRoles = experience.slice(3);
+  const featuredProjects = projects.slice(0, 4);
+  const earlyProjects = projects.slice(4);
 
   // JSON-LD Structured Data
   const personSchema = {
@@ -101,149 +107,172 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
       />
-      <div className="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(circle_at_top,_rgba(15,23,42,0.08),_transparent_55%)] dark:bg-[radial-gradient(circle_at_top,_rgba(148,163,184,0.15),_transparent_55%)]" />
       <a
         href="#main-content"
-        className="pointer-events-auto absolute left-4 top-4 z-50 -translate-y-20 rounded-full bg-foreground px-4 py-2 text-sm font-medium text-background transition focus-visible:translate-y-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+        className="sr-only focus:not-sr-only"
       >
-        Skip to content
+        Skip to main content
       </a>
-      <NavBar links={navigation} brand={hero.name} />
-      <main id="main-content" className="mx-auto flex max-w-5xl flex-col gap-20 px-4 pb-20 pt-20 sm:gap-24 sm:px-8 sm:pb-24 sm:pt-24">
+      <NavBar links={navigation} brand={hero.name} rightSlot={<SnowToggle />} />
+      <main id="main-content" className="flex flex-col">
+        {/* Centered editorial masthead with animated snowfield and winter horizon.
+            min-height keeps hero + metrics at one full screen so the About
+            section starts below the fold. */}
         <section
           id="home"
-          className="scroll-mt-16 sm:scroll-mt-24 min-h-[calc(100vh-4rem)] sm:min-h-[calc(100vh-6rem)] pb-12 sm:pb-16"
+          className="relative flex items-center overflow-hidden border-b border-border bg-surface-strong min-h-[calc(100svh-14.5rem)]"
         >
-          <div className="grid h-full gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,320px)] md:items-center">
-            <div className="space-y-6 animate-fade-up">
-              <p className="text-xs uppercase tracking-[0.3em] text-muted sm:text-sm">
-                {hero.title}
-              </p>
-              <h1 className="text-[2.5rem] font-semibold leading-tight tracking-tight text-foreground sm:text-5xl">
+          <WinterScene />
+          <div className="relative z-10 mx-auto flex max-w-4xl flex-col items-center gap-6 px-5 pt-16 pb-20 text-center sm:px-8 sm:pt-20 sm:pb-24">
+            <p className="font-mono text-xs uppercase tracking-wide text-accent">{hero.title}</p>
+            <div className="flex flex-col items-center gap-3">
+              <h1 className="font-display text-5xl font-bold leading-tight tracking-tight text-foreground text-balance sm:text-6xl">
                 {hero.name}
               </h1>
               <HeroTypingHeadline
                 phrases={hero.typingPhrases}
                 className="animate-fade-up animation-delay-1"
               />
-              <p className="max-w-2xl text-base text-muted animate-fade-up animation-delay-2 sm:text-lg">
+              <p className="max-w-prose font-body text-[17px] leading-relaxed text-muted text-pretty">
                 {hero.summary}
               </p>
-              <div className="flex flex-wrap gap-3 animate-fade-up animation-delay-3">
-                {hero.cta.map((cta) => (
-                  <CTAButton
-                    key={cta.label}
-                    href={cta.href}
-                    variant={cta.variant}
-                    target={cta.target}
-                    rel={cta.rel}
-                  >
-                    {cta.label}
-                  </CTAButton>
-                ))}
-              </div>
-              {showHeroMetrics && hero.metrics?.length ? (
-                <div className="grid gap-4 rounded-3xl border border-border/60 bg-surface/70 p-6 shadow-[var(--shadow-soft)] backdrop-blur animate-fade-up animation-delay-3 sm:grid-cols-3">
-                  {hero.metrics.map((metric) => (
-                    <div key={metric.label} className="space-y-2">
-                      <span className="text-3xl font-semibold text-foreground">{metric.value}</span>
-                      <p className="text-xs uppercase tracking-[0.25em] text-muted">{metric.label}</p>
-                      {metric.description ? (
-                        <p className="text-sm text-muted-foreground">{metric.description}</p>
-                      ) : null}
-                    </div>
-                  ))}
-                </div>
-              ) : null}
             </div>
-            <div className="relative flex w-full items-center justify-center animate-fade-up animation-delay-1">
-              <div
-                aria-hidden
-                className="pointer-events-none absolute inset-0 -translate-y-6 rounded-[48px] bg-[radial-gradient(circle_at_top,_rgba(240,84,84,0.32),_transparent_60%),_radial-gradient(circle_at_bottom_right,_rgba(23,74,118,0.4),_transparent_65%)] blur-3xl opacity-80"
-              />
-              <div
-                aria-hidden
-                className="pointer-events-none absolute -left-12 -top-10 h-20 w-20 rounded-full bg-[radial-gradient(circle,_rgba(255,178,107,0.55),_transparent_60%)] blur-xl"
-              />
-              <aside className="relative z-10 w-full space-y-4 rounded-3xl border border-border/70 bg-surface/95 p-6 shadow-[var(--shadow-soft)] backdrop-blur md:w-auto">
-                <div className="flex items-center justify-between gap-3">
-                  <h2 className="text-sm font-semibold uppercase tracking-[0.2em] text-muted">
-                    Connect
-                  </h2>
-                </div>
-                <ul className="space-y-3 text-sm">
-                  {hero.social.map((item) => {
-                    const Icon = socialIconMap[item.platform] || DefaultLinkIcon;
-                    return (
-                      <li key={item.platform}>
-                        <a
-                          href={item.href}
-                          className="group flex items-start gap-3 rounded-2xl border border-border/60 bg-surface-strong/50 px-3 py-2 text-muted transition-all hover:-translate-y-0.5 hover:border-border hover:bg-surface-strong hover:text-foreground"
-                          target={item.href.startsWith("http") ? "_blank" : undefined}
-                          rel={item.href.startsWith("http") ? "noreferrer" : undefined}
-                        >
-                          <span className="flex h-9 w-9 flex-none items-center justify-center rounded-full bg-surface-strong text-highlight transition-colors group-hover:bg-highlight/10">
-                            <Icon className="h-4 w-4" />
-                          </span>
-                          <span className="min-w-0 space-y-1">
-                            <span className="block text-xs uppercase tracking-[0.25em] text-muted group-hover:text-highlight">
-                              {item.platform}
-                            </span>
-                            <span className="block font-medium break-words break-all text-left">
-                              {item.href.replace(/^mailto:/, "")}
-                            </span>
-                          </span>
-                        </a>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </aside>
+            <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
+              {hero.cta.map((cta) => (
+                <CTAButton key={cta.label} href={cta.href} variant={cta.variant} target={cta.target} rel={cta.rel}>
+                  {cta.label}
+                </CTAButton>
+              ))}
+              {hero.social
+                .filter((item) => item.platform !== "Email")
+                .map((item) => {
+                  const Icon = socialIconMap[item.platform] || DefaultLinkIcon;
+                  return (
+                    <a
+                      key={item.platform}
+                      href={item.href}
+                      target={item.href.startsWith("http") ? "_blank" : undefined}
+                      rel={item.href.startsWith("http") ? "noreferrer" : undefined}
+                      className="inline-flex items-center gap-2 rounded-md border border-border-strong bg-card px-4 py-3 text-sm font-bold text-muted transition-colors duration-200 hover:border-accent hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                    >
+                      <Icon className="h-4 w-4" aria-hidden />
+                      {item.platform}
+                    </a>
+                  );
+                })}
             </div>
           </div>
         </section>
 
-        <SectionWrapper id="about" title="About" subtitle={about.heading} className="pt-6 sm:pt-8" fillViewport>
-          {about.body.map((paragraph) => (
-            <p key={paragraph} className="text-lg leading-relaxed text-muted animate-fade-up">
-              {paragraph}
-            </p>
-          ))}
-        </SectionWrapper>
+        {/* Impact metric strip */}
+        {hero.metrics?.length ? (
+          <section aria-label="Leadership impact metrics" className="border-b border-border bg-card">
+            <div className="mx-auto grid max-w-6xl grid-cols-2 items-stretch gap-6 px-5 py-8 sm:px-8 md:grid-cols-3">
+              {hero.metrics.map((metric) => (
+                <div
+                  key={metric.label}
+                  className="flex flex-col gap-1 rounded-lg border border-border bg-surface p-4"
+                >
+                  <span className="text-3xl font-bold tracking-tight tabular-nums text-accent">
+                    {metric.value}
+                  </span>
+                  <span className="font-mono text-xs uppercase text-muted">{metric.label}</span>
+                  {metric.description ? (
+                    <span className="font-body text-sm text-muted">{metric.description}</span>
+                  ) : null}
+                </div>
+              ))}
+            </div>
+          </section>
+        ) : null}
 
-        <SectionWrapper id="experience" title="Experience" subtitle="Recent roles and impact" fillViewport>
-          <div className="relative">
-            <span className="absolute left-[5px] top-0 h-full w-px bg-gradient-to-b from-surface-strong via-transparent to-transparent" aria-hidden />
-            <div className="space-y-12">
-              {experience.map((item) => (
+        <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
+          <SectionWrapper id="about" title="About" subtitle={about.heading}>
+            {about.body.map((paragraph) => (
+              <p key={paragraph} className="max-w-prose text-lg leading-relaxed text-muted text-pretty animate-fade-up">
+                {paragraph}
+              </p>
+            ))}
+          </SectionWrapper>
+
+          <SectionWrapper id="experience" title="Experience" subtitle="Recent roles and impact" className="border-t border-border">
+            <div className="relative flex flex-col gap-6 border-l border-border pl-6 sm:pl-9">
+              {featuredRoles.map((item, index) => (
                 <TimelineItem
                   key={`${item.title}-${item.company}`}
                   title={item.title}
                   subtitle={`${item.company} · ${item.location}`}
                   meta={`${item.startDate} — ${item.endDate}`}
+                  highlighted={index === 0}
+                  badges={item.badges}
                 >
-                  {item.description.map((entry, index) => (
-                    <p key={entry} className={`text-muted animate-fade-up ${index ? "animation-delay-1" : ""}`}>
+                  {item.description.map((entry) => (
+                    <p key={entry} className="text-muted animate-fade-up">
                       {entry}
                     </p>
                   ))}
                 </TimelineItem>
               ))}
-            </div>
-          </div>
-        </SectionWrapper>
-
-        <SectionWrapper id="education" title="Education" subtitle="Foundations that shaped my craft" fillViewport>
-          <div className="relative">
-            <span className="absolute left-[5px] top-0 h-full w-px bg-gradient-to-b from-surface-strong via-transparent to-transparent" aria-hidden />
-            <div className="space-y-12">
-              {education.map((item) => (
-                <TimelineItem
-                  key={`${item.school}-${item.credential}`}
-                  title={item.credential}
-                  subtitle={`${item.school} · ${item.location}`}
-                  meta={`${item.startDate} — ${item.endDate}`}
+              {earlierRoles.length > 0 ? (
+                <DisclosureRoles
+                  buttonLabel={`Show Earlier Roles (${earlierRoles[earlierRoles.length - 1].startDate.split(" ").pop()} — ${earlierRoles[0].endDate.split(" ").pop()})`}
+                  hiddenLabel="Hide Earlier Roles"
                 >
+                  {earlierRoles.map((item) => (
+                    <TimelineItem
+                      key={`${item.title}-${item.company}`}
+                      title={item.title}
+                      subtitle={`${item.company} · ${item.location}`}
+                      meta={`${item.startDate} — ${item.endDate}`}
+                      badges={item.badges}
+                    >
+                      {item.description.map((entry) => (
+                        <p key={entry} className="text-muted">
+                          {entry}
+                        </p>
+                      ))}
+                    </TimelineItem>
+                  ))}
+                </DisclosureRoles>
+              ) : null}
+            </div>
+          </SectionWrapper>
+
+          <SectionWrapper id="skills" title="Skills" subtitle="Core tools and topics I rely on" className="border-t border-border">
+            <SkillExplorer categories={skills} />
+          </SectionWrapper>
+
+          <SectionWrapper id="projects" title="Projects" subtitle="Selected collaborations and experiments" className="border-t border-border">
+            <div className="grid gap-6 md:grid-cols-2">
+              {featuredProjects.map((project) => (
+                <ProjectCard key={project.name} project={project} />
+              ))}
+            </div>
+            {earlyProjects.length > 0 ? (
+              <div className="grid gap-6 pt-6 md:grid-cols-3">
+                {earlyProjects.map((project) => (
+                  <ProjectCard key={project.name} project={project} tone="secondary" />
+                ))}
+              </div>
+            ) : null}
+          </SectionWrapper>
+
+          <SectionWrapper id="education" title="Education" subtitle="Foundations that shaped my craft" className="border-t border-border">
+            <div className="grid gap-6 md:grid-cols-2">
+              {education.map((item) => (
+                <article
+                  key={`${item.school}-${item.credential}`}
+                  className="flex h-full flex-col justify-between gap-3 rounded-xl border border-border bg-card p-6 sm:p-8"
+                >
+                  <div className="flex flex-col gap-1">
+                    <span className="font-mono text-xs tabular-nums text-accent">
+                      {item.startDate} — {item.endDate}
+                    </span>
+                    <h3 className="mt-1 font-body text-lg font-bold text-foreground">{item.credential}</h3>
+                  </div>
+                  <p className="font-body text-[15px] text-muted">
+                    {item.school} · {item.location}
+                  </p>
                   {item.highlights.length > 0 ? (
                     <ul className="list-disc space-y-2 pl-4 text-muted">
                       {item.highlights.map((highlight) => (
@@ -251,69 +280,59 @@ export default function Home() {
                       ))}
                     </ul>
                   ) : null}
-                </TimelineItem>
+                </article>
               ))}
             </div>
-          </div>
-        </SectionWrapper>
+          </SectionWrapper>
 
-        <SectionWrapper id="skills" title="Skills" subtitle="Core tools and topics I rely on" fillViewport>
-          <div className="grid gap-6 sm:grid-cols-2">
-            {skills.map((category) => (
-              <div key={category.name} className="rounded-2xl border border-border bg-surface p-6 animate-fade-up">
-                <h3 className="text-sm font-semibold uppercase tracking-[0.25em] text-muted">
-                  {category.name}
-                </h3>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {category.items.map((item, index) => (
-                    <SkillTag key={item} label={item} index={index} />
-                  ))}
-                </div>
+          <SectionWrapper id="contact" title="Contact" subtitle={contact.headline} className="border-t border-border">
+            <div className="grid grid-cols-1 items-start gap-10 md:grid-cols-12">
+              <div className="flex flex-col gap-4 md:col-span-5">
+                <p className="max-w-prose text-lg leading-relaxed text-muted text-pretty animate-fade-up">
+                  {contact.description}
+                </p>
+                <ul className="flex flex-col gap-3 pt-2">
+                  <li>
+                    <a
+                      href={`mailto:${contact.email}`}
+                      className="inline-flex items-center gap-3 font-bold text-accent transition-colors duration-200 hover:text-accent-container"
+                    >
+                      <MailIcon className="h-5 w-5" aria-hidden />
+                      {contact.email}
+                    </a>
+                  </li>
+                  {hero.social
+                    .filter((item) => item.platform !== "Email")
+                    .map((item) => {
+                    const Icon = socialIconMap[item.platform] || DefaultLinkIcon;
+                    return (
+                      <li key={item.platform}>
+                        <a
+                          href={item.href}
+                          target={item.href.startsWith("http") ? "_blank" : undefined}
+                          rel={item.href.startsWith("http") ? "noreferrer" : undefined}
+                          className="inline-flex items-center gap-3 font-bold text-accent transition-colors duration-200 hover:text-accent-container"
+                        >
+                          <Icon className="h-5 w-5" aria-hidden />
+                          {item.href.replace(/^mailto:/, "").replace(/^https?:\/\/(www\.)?/, "")}
+                        </a>
+                      </li>
+                    );
+                  })}
+                </ul>
               </div>
-            ))}
-          </div>
-        </SectionWrapper>
-
-        <SectionWrapper id="projects" title="Projects" subtitle="Selected collaborations and experiments">
-          <div className="grid gap-6 md:grid-cols-2">
-            {projects.map((project, index) => (
-              <div key={project.name} className={`animate-fade-up ${index % 2 === 1 ? "animation-delay-1" : ""}`}>
-                <ProjectCard project={project} />
+              <div className="rounded-xl border border-border bg-card p-6 sm:p-8 md:col-span-7">
+                <ContactForm />
               </div>
-            ))}
-          </div>
-        </SectionWrapper>
-
-        <SectionWrapper id="contact" title="Contact" subtitle={contact.headline}>
-          <div className="mx-auto max-w-2xl">
-            <p className="mb-8 text-center text-lg text-muted animate-fade-up">
-              {contact.description}
-            </p>
-            <div className="rounded-3xl border border-border bg-surface p-8 shadow-sm animate-fade-up animation-delay-1">
-              <ContactForm />
             </div>
-            <div className="mt-6 flex flex-wrap justify-center gap-3">
-              <CTAButton
-                href={`mailto:${contact.email}`}
-                variant="secondary"
-              >
-                Or email directly
-              </CTAButton>
-              <CTAButton
-                href="https://cal.com"
-                variant="secondary"
-                target="_blank"
-                rel="noreferrer"
-              >
-                Book a call
-              </CTAButton>
-            </div>
-          </div>
-        </SectionWrapper>
+          </SectionWrapper>
+        </div>
       </main>
-      <footer className="border-t border-border bg-surface/60 py-6 text-center text-sm text-muted">
-        <div className="container mx-auto px-4">
-          <p>© {new Date().getFullYear()} {hero.name}. Inspired by thoughtful, human-centered design.</p>
+      <footer className="border-t border-border bg-surface-strong">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-6 sm:px-8">
+          <p className="text-[15px] text-muted">
+            © {new Date().getFullYear()} {hero.name}. Inspired by thoughtful, human-centered design.
+          </p>
         </div>
       </footer>
       <ScrollToTop />

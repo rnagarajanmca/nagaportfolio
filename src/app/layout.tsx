@@ -1,24 +1,34 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Cormorant_Garamond, Lato, Source_Code_Pro } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { PlausibleAnalytics } from "@/components/PlausibleAnalytics";
 import { AnalyticsHints } from "@/components/AnalyticsHints";
-import { ThemeProvider } from "../components/ThemeProvider";
+import { ThemeProvider, themeInitScript } from "../components/ThemeProvider";
 // Validate content on build/startup
 import "@/content/validate";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const cormorant = Cormorant_Garamond({
+  variable: "--font-cormorant",
   subsets: ["latin"],
+  weight: ["600", "700"],
+  style: ["normal", "italic"],
   display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const lato = Lato({
+  variable: "--font-lato",
   subsets: ["latin"],
+  weight: ["400", "700"],
+  display: "swap",
+});
+
+const sourceCode = Source_Code_Pro({
+  variable: "--font-source-code",
+  subsets: ["latin"],
+  weight: ["500"],
   display: "swap",
 });
 
@@ -70,21 +80,18 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <head>
         <AnalyticsHints />
+        {/* Applies the stored theme before first paint (no flash, no hydration mismatch). */}
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} bg-background text-foreground antialiased`}
+        className={`${cormorant.variable} ${lato.variable} ${sourceCode.variable} bg-background font-body text-foreground antialiased`}
       >
-        <a href="#main-content" className="sr-only focus:not-sr-only">
-          Skip to main content
-        </a>
         <PlausibleAnalytics />
         <Analytics />
         <SpeedInsights />
         <ErrorBoundary>
           <ThemeProvider>
-            <main id="main-content">
-              {children}
-            </main>
+            {children}
           </ThemeProvider>
         </ErrorBoundary>
       </body>

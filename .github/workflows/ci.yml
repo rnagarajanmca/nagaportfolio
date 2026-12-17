@@ -8,7 +8,9 @@ on:
 
 jobs:
   lint-and-test:
-    runs-on: ubuntu-latest
+    # Pinned to 24.04: ubuntu-latest now points to 26.04, which
+    # Playwright 1.58 does not support for `--with-deps` browser install.
+    runs-on: ubuntu-24.04
 
     strategy:
       matrix:

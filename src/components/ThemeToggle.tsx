@@ -11,7 +11,7 @@ export function ThemeToggle({ size = "default", className = "" }: ThemeTogglePro
   const { theme, toggleTheme } = useTheme();
 
   const baseClasses =
-    "inline-flex items-center rounded-full border border-border bg-surface text-xs font-medium uppercase tracking-[0.2em] text-muted shadow-sm transition hover:bg-surface-strong hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+    "inline-flex items-center justify-center gap-2 rounded border border-border bg-card text-xs font-bold uppercase tracking-wide text-muted transition-colors duration-200 hover:border-accent hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
   const sizeClasses =
     size === "compact"
       ? "gap-1 px-3 py-1.5 text-[10px]"
@@ -28,10 +28,10 @@ export function ThemeToggle({ size = "default", className = "" }: ThemeTogglePro
       aria-label={`Switch to ${nextTheme} mode`}
       title={`Current theme: ${theme}`}
     >
-      <span className={size === "compact" ? "min-w-[3rem] text-center" : "inline-block w-12 text-center"}>
+      <span className={size === "compact" ? "min-w-[3rem] text-center" : "inline-block w-12 max-sm:w-7 text-center"}>
         {theme === "light" ? "Light" : "Dark"}
       </span>
-      {size === "compact" ? null : <span className="text-[10px] text-muted-foreground">MODE</span>}
+      {size === "compact" ? null : <span className="max-sm:hidden text-[10px] text-muted-foreground">MODE</span>}
     </button>
   );
 }
